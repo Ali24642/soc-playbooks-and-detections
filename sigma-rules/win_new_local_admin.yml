@@ -1,0 +1,20 @@
+title: User Added to Local Administrators Group
+id: 6f1c2a10-1b2e-4c5d-9a01-000000000002
+status: experimental
+description: Detects when a user is added to the local Administrators group. Attackers do this to keep admin access.
+author: Ali24642
+date: 2026/11/28
+tags:
+    - attack.persistence
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: S-1-5-32-544
+    condition: selection
+falsepositives:
+    - IT administrators doing normal work
+level: medium

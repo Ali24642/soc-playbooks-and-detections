@@ -1,0 +1,20 @@
+title: Multiple Failed Windows Logons From One Source
+id: 6f1c2a10-1b2e-4c5d-9a01-000000000001
+status: experimental
+description: Detects many failed logons (Event ID 4625) from the same source IP, a sign of brute force or password spraying.
+author: Ali24642
+date: 2026/11/28
+tags:
+    - attack.credential_access
+    - attack.t1110
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection | count() by IpAddress > 10
+timeframe: 5m
+falsepositives:
+    - A user with a saved old password on a phone or mapped drive
+level: medium

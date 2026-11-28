@@ -1,0 +1,26 @@
+title: PowerShell Started With Encoded Command
+id: 6f1c2a10-1b2e-4c5d-9a01-000000000003
+status: experimental
+description: Detects PowerShell run with an encoded (base64) command. Malware often uses this to hide what it runs.
+author: Ali24642
+date: 2026/11/28
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - \powershell.exe
+            - \pwsh.exe
+    selection_flag:
+        CommandLine|contains:
+            - " -enc "
+            - " -EncodedCommand "
+            - " -e "
+    condition: selection_image and selection_flag
+falsepositives:
+    - Some management and deployment tools
+level: high
